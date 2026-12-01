@@ -1,0 +1,57 @@
+{
+  "expo": {
+    "name": "Pocket Operator",
+    "slug": "pocket-operator",
+    "version": "1.0.0",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#fff9f5",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "tech.lynky.pocketoperator",
+      "buildNumber": "1",
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "Pocket Operator uses the microphone for push-to-talk meal requests.",
+        "NSSpeechRecognitionUsageDescription": "Pocket Operator uses speech recognition to turn your voice into text. No audio is stored."
+      }
+    },
+    "android": {
+      "package": "tech.lynky.pocketoperator",
+      "versionCode": 1,
+      "permissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.INTERNET"
+      ],
+      "softwareKeyboardLayoutMode": "resize"
+    },
+    "plugins": [
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "Pocket Operator uses the microphone for push-to-talk meal requests.",
+          "speechRecognitionPermission": "Pocket Operator uses speech recognition to turn your voice into text. No audio is stored."
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true
+          }
+        }
+      ],
+      "expo-secure-store",
+      "expo-asset",
+      "expo-font"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "b4c3da9d-24ef-4810-b85c-e556bbedd98e"
+      }
+    },
+    "owner": "dhivya_p98"
+  }
+}
