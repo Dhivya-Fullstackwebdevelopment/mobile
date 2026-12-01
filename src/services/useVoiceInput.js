@@ -67,3 +67,25 @@ export function useVoiceInput({ onTranscript, onNotice }) {
 
   return { listening, start, stop };
 }
+
+
+// import { useCallback, useState } from 'react';
+
+
+// export function useVoiceInput({ onTranscript, onNotice }) {
+//   const [listening, setListening] = useState(false);
+
+//   const start = useCallback(async () => {
+//     setListening(false);
+
+//     onNotice?.(
+//       'Voice recognition is temporarily disabled. Please type your request.'
+//     );
+//   }, [onNotice]);
+
+//   const stop = useCallback(() => {
+//     setListening(false);
+//   }, []);
+
+//   return { listening, start, stop };
+// }

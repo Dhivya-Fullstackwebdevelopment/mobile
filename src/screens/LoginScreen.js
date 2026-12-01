@@ -15,13 +15,29 @@ export default function LoginScreen() {
   const [loading, setLoading] = useState(false);
 
   const submit = async () => {
+    console.log('Sign in button clicked!');
+
     setError('');
     setLoading(true);
+
     try {
-      if (mode === 'login') await signIn(email.trim(), password);
-      else await register(name.trim(), email.trim(), password);
+      console.log('Login API calling...');
+
+      if (mode === 'login') {
+        const response = await signIn(email.trim(), password);
+        console.log('Login success:', response);
+      } else {
+        const response = await register(
+          name.trim(),
+          email.trim(),
+          password
+        );
+        console.log('Register success:', response);
+      }
     } catch (e) {
-      setError(e.message);
+      console.log('Login error:', e);
+
+      setError(e?.message || 'Something went wrong. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -46,7 +62,7 @@ export default function LoginScreen() {
           <Button title={mode === 'login' ? 'Sign in' : 'Create account'} kind="primary" onPress={submit} loading={loading} style={{ marginTop: 16 }} />
           <Button title={mode === 'login' ? 'New here? Create account' : 'Have an account? Sign in'} onPress={() => { setMode(mode === 'login' ? 'register' : 'login'); setError(''); }} style={{ marginTop: 10 }} />
         </Card>
-        <Muted style={{ textAlign: 'center', fontSize: 12 }}>Demo login is pre-filled. Prototype with synthetic data; no real orders or payments.</Muted>
+        {/* <Muted style={{ textAlign: 'center', fontSize: 12 }}>Demo login is pre-filled. Prototype with synthetic data; no real orders or payments.</Muted> */}
       </KeyboardAvoidingView>
     </Screen>
   );
