@@ -52,6 +52,9 @@
         "projectId": "b4c3da9d-24ef-4810-b85c-e556bbedd98e"
       }
     },
-    "owner": "dhivya_p98"
+    "owner": "dhivya_p98",
+    "updates": {
+      "url": "https://u.expo.dev/b4c3da9d-24ef-4810-b85c-e556bbedd98e"
+    }
   }
 }
